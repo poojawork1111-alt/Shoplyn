@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    color: #171717;
+    background-color: #ffffff;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .shoplyn-container {
+    @apply mx-auto w-full max-w-[1440px] px-3 sm:px-5 lg:px-7;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#F45B18] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#D9480F] focus:outline-none focus:ring-2 focus:ring-[#F45B18]/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#171717] bg-white px-5 py-3 text-sm font-semibold text-[#171717] transition-all duration-200 hover:bg-[#171717] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#171717]/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#FCE8DC] px-5 py-3 text-sm font-semibold text-[#F45B18] transition-all duration-200 hover:bg-[#F45B18] hover:text-white;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-[#E8E5E2] bg-white px-4 py-2.5 text-sm text-[#171717] placeholder-[#777777] transition-colors focus:border-[#F45B18] focus:outline-none focus:ring-2 focus:ring-[#F45B18]/15;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-[#E8E5E2] bg-white shadow-card transition-all duration-200;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff8f3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d3ce;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f45b18;
+}
+
+.shoplyn-hero-swiper .swiper-pagination-bullet {
+  background: #171717;
+  opacity: 0.25;
+}
+
+.shoplyn-hero-swiper .swiper-pagination-bullet-active {
+  background: #f45b18;
+  opacity: 1;
+  width: 20px;
+  border-radius: 9999px;
+}
