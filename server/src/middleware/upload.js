@@ -1,9 +1,13 @@
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
 import { AppError } from '../utils/asyncHandler.js';
 
-const uploadDir = path.resolve(process.cwd(), 'uploads');
+const uploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'shoplyn-uploads')
+  : path.resolve(process.cwd(), 'uploads');
+
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
